@@ -1,5 +1,5 @@
 mod sum;
-use sum::get_sum;
+use crate::sum::get_sum;
 
 use std::io::{stdin, BufRead};
 
@@ -14,7 +14,7 @@ fn main() {
             continue;
         }
 
-        let parts = line_str.split(' ');
+        let parts = line_str.split(' ').filter(|line| !line.is_empty());
         for part in parts {
             sum = get_sum(sum, part.parse::<i64>().expect("Failed to parse i64"));
             number_count += 1;
