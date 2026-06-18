@@ -1,0 +1,17 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "get_sum",
+    srcs = [
+        "src/main.rs",
+        "src/sum.rs",
+    ],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+)
+
+rust_test(
+    name = "get_sum_test",
+    size = "small",
+    crate = ":get_sum",
+)

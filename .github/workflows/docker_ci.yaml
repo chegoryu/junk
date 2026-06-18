@@ -7,54 +7,23 @@ on:
     tags:
       - "**"
 
-env:
-  DOCKER_APP_PORT: "12365"
-
 jobs:
-  check:
-    name: Run checks
+  build:
+    name: Build images
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        include:
-          - docker-image: go-echo-server
-            docker-file: docker/go_echo_server/Dockerfile
-            port: "80"
-            health-check-path: /ping
-
-          - docker-image: rust-echo-server
-            docker-file: docker/rust_echo_server/Dockerfile
-            port: "80"
-            health-check-path: /ping
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v3
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
-      - name: Build and push to local registry
-        uses: docker/build-push-action@v6
+      - name: Set up Bazel
+        uses: bazel-contrib/setup-bazel@0.9.1
         with:
-          file: ${{ matrix.docker-file }}
-          context: .
-          load: true
-          tags: ${{ matrix.docker-image }}:latest
+          bazelisk-cache: true
+          disk-cache: true
+          repository-cache: true
 
-      - name: Inspect with Docker inspect
+      # Validates that the rules_img images (and their push targets) build.
+      - name: Build images
         shell: bash
-        run: |
-          docker image inspect ${{ matrix.docker-image }}:latest
-
-      - name: Test with Docker run
-        shell: bash
-        run: |
-          container_id=$(docker run -d -p ${{ env.DOCKER_APP_PORT }}:${{ matrix.port }} --rm ${{ matrix.docker-image }}:latest)
-          sleep 5
-          curl -v localhost:${{ env.DOCKER_APP_PORT }}${{ matrix.health-check-path }}
-          docker stop $container_id
+        run: bazel build //images/...

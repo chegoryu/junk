@@ -1,0 +1,22 @@
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# Go formatting codestyle test: `gofmt -l` over all Go sources. Runs locally and
+# resolves the real source tree from the workspace-root marker, so no per-package
+# source filegroups are needed.
+sh_test(
+    name = "gofmt_test",
+    size = "small",
+    srcs = ["gofmt_test.bash"],
+    args = [
+        "$(rootpath @go_sdk//:bin/gofmt)",
+        "$(rootpath //:MODULE.bazel)",
+    ],
+    data = [
+        "//:MODULE.bazel",
+        "@go_sdk//:bin/gofmt",
+    ],
+    tags = [
+        "local",
+        "no-cache",
+    ],
+)

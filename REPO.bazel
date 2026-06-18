@@ -1,0 +1,15 @@
+"""
+junk monorepo.
+"""
+
+ignore_directories([
+    # Rust build output.
+    "**/target",
+
+    # Python.
+    "**/__pycache__",
+    "**/.venv",
+
+    # Node.
+    "**/node_modules",
+])

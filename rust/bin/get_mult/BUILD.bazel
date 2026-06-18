@@ -1,0 +1,18 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "get_mult",
+    srcs = [
+        "src/main.rs",
+        "src/mult/get_mult.rs",
+        "src/mult/mod.rs",
+    ],
+    edition = "2024",
+    visibility = ["//visibility:public"],
+)
+
+rust_test(
+    name = "get_mult_test",
+    size = "small",
+    crate = ":get_mult",
+)

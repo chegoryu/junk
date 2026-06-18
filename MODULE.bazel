@@ -1,0 +1,35 @@
+module(
+    name = "junk",
+)
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
+
+bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
+
+# Container images.
+bazel_dep(name = "rules_img", version = "0.3.11")
+bazel_dep(name = "rules_multirun", version = "0.13.0")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+pull = use_repo_rule("@rules_img//img:pull.bzl", "pull")
+
+# Base image with glibc for the dynamically-linked Rust binary (also fine for the static Go one).
+pull(
+    name = "distroless_cc",
+    registry = "gcr.io",
+    repository = "distroless/cc-debian12",
+    tag = "latest",
+    unsafe_allow_tag_without_digest = True,
+)
+
+# Language-specific setups.
+
+# Python.
+include("//bazel/python:python.MODULE.bazel")
+
+# Rust.
+include("//rust:rust.MODULE.bazel")
+
+# Golang.
+include("//bazel/golang:go.MODULE.bazel")

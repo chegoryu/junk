@@ -1,0 +1,64 @@
+load("@rules_python//python:defs.bzl", "py_binary")
+load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
+load("@rules_shell//shell:sh_test.bzl", "sh_test")
+
+# tools/ holds only hand-written python targets (console-script wrappers and the
+# pyright launcher), so gazelle should not manage python rules here.
+# gazelle:python_extension disabled
+
+py_console_script_binary(
+    name = "black",
+    pkg = "@pypi//black",
+    visibility = ["//visibility:public"],
+)
+
+py_binary(
+    name = "pyright",
+    srcs = ["pyright_check.py"],
+    main = "pyright_check.py",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@pypi//pyright",
+        "@pypi//typer",
+    ],
+)
+
+# Python formatting codestyle test: `black --check` over the real py source tree,
+# located via the workspace-root marker (runs locally, no source filegroups).
+sh_test(
+    name = "black_test",
+    size = "small",
+    srcs = ["black_test.bash"],
+    args = [
+        "$(rootpath :black)",
+        "$(rootpath //:MODULE.bazel)",
+    ],
+    data = [
+        ":black",
+        "//:MODULE.bazel",
+    ],
+    tags = [
+        "local",
+        "no-cache",
+    ],
+)
+
+# Python type-checking codestyle test: pyright over the real py source tree.
+# Runs locally (unsandboxed) so pyright can download its Node.js runtime on first run.
+sh_test(
+    name = "pyright_test",
+    size = "large",
+    srcs = ["pyright_test.bash"],
+    args = [
+        "$(rootpath :pyright)",
+        "$(rootpath //:MODULE.bazel)",
+    ],
+    data = [
+        ":pyright",
+        "//:MODULE.bazel",
+    ],
+    tags = [
+        "local",
+        "no-cache",
+    ],
+)

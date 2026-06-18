@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "get_sum_lib",
+    srcs = [
+        "get_sum.go",
+        "main.go",
+    ],
+    importpath = "github.com/chegoryu/junk/go/cmd/get_sum",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "get_sum",
+    embed = [":get_sum_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "get_sum_test",
+    srcs = ["get_sum_test.go"],
+    embed = [":get_sum_lib"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

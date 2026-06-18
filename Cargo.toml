@@ -1,0 +1,11 @@
+[workspace]
+
+resolver = "2"
+members = [
+    "rust/bin/echo_server",
+    "rust/bin/get_mult",
+    "rust/bin/get_sum",
+
+    "rust/lib/build_info",
+    "rust/lib/program_version",
+]

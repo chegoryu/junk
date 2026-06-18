@@ -1,0 +1,15 @@
+[project]
+name = "junk"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "black",
+    "pyright",
+    "typer",
+]
+
+[tool.pyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+include = ["py"]
+extraPaths = ["."]

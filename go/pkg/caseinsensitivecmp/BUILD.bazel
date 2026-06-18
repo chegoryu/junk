@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "caseinsensitivecmp",
+    srcs = ["caseinsensitivecmp.go"],
+    importpath = "github.com/chegoryu/junk/go/pkg/caseinsensitivecmp",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "caseinsensitivecmp_test",
+    srcs = ["caseinsensitivecmp_test.go"],
+    embed = [":caseinsensitivecmp"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

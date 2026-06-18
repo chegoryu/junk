@@ -1,0 +1,76 @@
+load("@buildifier_prebuilt//:rules.bzl", "buildifier", "buildifier_test")
+load("@gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary", "gazelle_test")
+load("@pypi//:requirements.bzl", "all_whl_requirements")
+load("@rules_python_gazelle_plugin//manifest:defs.bzl", "gazelle_python_manifest")
+load("@rules_python_gazelle_plugin//modules_mapping:def.bzl", "modules_mapping")
+load("//bazel/macros:gazelle_cgo_binary.bzl", "gazelle_cgo_binary")
+
+exports_files([
+    "Cargo.toml",
+    "Cargo.lock",
+    "pyproject.toml",
+    # Workspace-root marker: codestyle tests resolve the real source tree from it.
+    "MODULE.bazel",
+])
+
+# gazelle:build_file_name BUILD.bazel
+# gazelle:prefix github.com/chegoryu/junk
+# gazelle:python_extension enabled
+# gazelle:python_generation_mode file
+# gazelle:python_default_visibility //visibility:public
+
+gazelle_binary(
+    name = "_gazelle_bin",
+    languages = DEFAULT_LANGUAGES + ["@rules_python_gazelle_plugin//python"],
+    # Built only via gazelle_cgo_binary's cgo transition; exclude from wildcard
+    # builds where the default pure-Go config breaks the tree-sitter cgo dep.
+    tags = ["manual"],
+)
+
+# The python plugin needs cgo (tree-sitter), so build the gazelle binary with cgo on.
+gazelle_cgo_binary(
+    name = "gazelle_bin",
+    bin = ":_gazelle_bin",
+)
+
+gazelle(
+    name = "gazelle",
+    gazelle = ":gazelle_bin",
+)
+
+gazelle_test(
+    name = "gazelle_test",
+    size = "small",
+    gazelle = ":gazelle_bin",
+    workspace = "//:BUILD.bazel",
+)
+
+modules_mapping(
+    name = "modules_map",
+    wheels = all_whl_requirements,
+)
+
+gazelle_python_manifest(
+    name = "gazelle_python_manifest",
+    modules_mapping = ":modules_map",
+    pip_repository_name = "pypi",
+    requirements = ["//bazel/python:requirements_lock.txt"],
+)
+
+buildifier(
+    name = "buildifier",
+)
+
+buildifier_test(
+    name = "buildifier_test",
+    size = "small",
+    srcs = glob(
+        [
+            "**/*.bazel",
+            "**/*.bzl",
+        ],
+        allow_empty = True,
+    ),
+    lint_mode = "warn",
+    mode = "diff",
+)

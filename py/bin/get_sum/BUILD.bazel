@@ -1,0 +1,23 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_library(
+    name = "get_sum",
+    srcs = ["get_sum.py"],
+    visibility = ["//visibility:public"],
+)
+
+py_binary(
+    name = "main",
+    srcs = ["main.py"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":get_sum",
+        "@pypi//typer",
+    ],
+)
+
+py_test(
+    name = "get_sum_test",
+    srcs = ["get_sum_test.py"],
+    deps = [":get_sum"],
+)

@@ -2,7 +2,7 @@
 name = "echo_server"
 version = "0.1.0"
 edition = "2024"
-workspace = "../.."
+workspace = "../../.."
 
 [dependencies]
 build_info = { path = "../../lib/build_info" }

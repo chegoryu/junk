@@ -1,0 +1,23 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+
+py_library(
+    name = "get_mult",
+    srcs = ["get_mult.py"],
+    visibility = ["//visibility:public"],
+)
+
+py_binary(
+    name = "main",
+    srcs = ["main.py"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":get_mult",
+        "@pypi//typer",
+    ],
+)
+
+py_test(
+    name = "get_mult_test",
+    srcs = ["get_mult_test.py"],
+    deps = [":get_mult"],
+)

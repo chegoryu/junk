@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "get_mult_lib",
+    srcs = [
+        "get_mult.go",
+        "main.go",
+    ],
+    importpath = "github.com/chegoryu/junk/go/cmd/get_mult",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "get_mult",
+    embed = [":get_mult_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "get_mult_test",
+    srcs = ["get_mult_test.go"],
+    embed = [":get_mult_lib"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

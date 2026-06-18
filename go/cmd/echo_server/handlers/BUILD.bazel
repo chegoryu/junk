@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "handlers",
+    srcs = ["handlers.go"],
+    importpath = "github.com/chegoryu/junk/go/cmd/echo_server/handlers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//go/pkg/buildinfo",
+        "//go/pkg/caseinsensitivecmp",
+    ],
+)
+
+go_test(
+    name = "handlers_test",
+    srcs = ["handlers_test.go"],
+    embed = [":handlers"],
+    deps = [
+        "//go/pkg/buildinfo",
+        "@com_github_stretchr_testify//require",
+    ],
+)

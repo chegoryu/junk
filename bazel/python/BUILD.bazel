@@ -1,0 +1,18 @@
+load("@bazel_skylib//rules:diff_test.bzl", "diff_test")
+load("@rules_python//python/uv:lock.bzl", "lock")
+
+# Visible so the root //:gazelle_python_manifest can read the lock.
+exports_files(["requirements_lock.txt"])
+
+lock(
+    name = "requirements",
+    srcs = ["//:pyproject.toml"],
+    out = "requirements_lock.txt",
+    python_version = "3.12",
+)
+
+diff_test(
+    name = "requirements_test",
+    file1 = ":requirements",
+    file2 = "requirements_lock.txt",
+)
