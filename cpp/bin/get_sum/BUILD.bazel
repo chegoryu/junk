@@ -1,0 +1,29 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_library(
+    name = "get_sum",
+    srcs = ["get_sum.cpp"],
+    hdrs = ["get_sum.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_binary(
+    name = "main",
+    srcs = ["main.cpp"],
+    deps = [
+        ":get_sum",
+        "@abseil-cpp//absl/flags:flag",
+        "@abseil-cpp//absl/flags:parse",
+    ],
+)
+
+cc_test(
+    name = "get_sum_test",
+    srcs = ["get_sum_test.cpp"],
+    deps = [
+        ":get_sum",
+        "@googletest//:gtest_main",
+    ],
+)

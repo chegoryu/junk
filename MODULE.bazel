@@ -25,6 +25,9 @@ pull(
 
 # Language-specific setups.
 
+# C++.
+include("//bazel/cpp:cpp.MODULE.bazel")
+
 # Python.
 include("//bazel/python:python.MODULE.bazel")
 

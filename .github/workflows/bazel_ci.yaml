@@ -10,11 +10,16 @@ on:
 jobs:
   test:
     name: Build and test
-    runs-on: ubuntu-latest
+    # 22.04 still ships libtinfo5, required by the hermetic clang 16 prebuilt.
+    runs-on: ubuntu-22.04
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install libtinfo5 (for hermetic clang 16)
+        shell: bash
+        run: sudo apt-get update && sudo apt-get install -y libtinfo5
 
       - name: Set up Bazel
         uses: bazel-contrib/setup-bazel@0.9.1

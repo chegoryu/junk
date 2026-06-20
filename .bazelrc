@@ -31,6 +31,9 @@ common --test_env=GO_TEST_WRAP_TESTV=1
 
 # ========== language configs ==========
 
+# C++.
+import %workspace%/bazel/cpp/cpp.bazelrc
+
 # Rust.
 import %workspace%/rust/rust.bazelrc
 
