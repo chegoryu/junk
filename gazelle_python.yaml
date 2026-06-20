@@ -6,27 +6,16 @@
 ---
 manifest:
   modules_mapping:
-    30fcd23745efe32ce681__mypyc: black
     annotated_doc: annotated_doc
-    black: black
-    blackd: black
-    blib2to3: black
-    click: click
-    fd7dcdb10166ebd4db98__mypyc: pytokens
     markdown_it: markdown_it_py
     mdurl: mdurl
-    mypy_extensions: mypy_extensions
     nodeenv: nodeenv
-    packaging: packaging
-    pathspec: pathspec
-    platformdirs: platformdirs
     pygments: pygments
     pyright: pyright
-    pytokens: pytokens
     rich: rich
     shellingham: shellingham
     typer: typer
     typing_extensions: typing_extensions
   pip_repository:
     name: pypi
-integrity: d023a83460b8799d97543ac9efeca72b3669c0fe4bc4a343c6f4788cf9067a29
+integrity: b17132603640e3e6bc9640b2eb99bd0983431bc7b6f43d226453e164479c25d2

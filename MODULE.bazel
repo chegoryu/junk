@@ -7,6 +7,8 @@ bazel_dep(name = "bazel_skylib", version = "1.9.0")
 
 bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
 
+bazel_dep(name = "aspect_rules_lint", version = "2.7.1")
+
 # Container images.
 bazel_dep(name = "rules_img", version = "0.3.11")
 bazel_dep(name = "rules_multirun", version = "0.13.0")

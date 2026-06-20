@@ -1,4 +1,3 @@
-load("@buildifier_prebuilt//:rules.bzl", "buildifier", "buildifier_test")
 load("@gazelle//:def.bzl", "DEFAULT_LANGUAGES", "gazelle", "gazelle_binary", "gazelle_test")
 load("@pypi//:requirements.bzl", "all_whl_requirements")
 load("@rules_python_gazelle_plugin//manifest:defs.bzl", "gazelle_python_manifest")
@@ -57,20 +56,8 @@ gazelle_python_manifest(
     requirements = ["//bazel/python:requirements_lock.txt"],
 )
 
-buildifier(
-    name = "buildifier",
-)
-
-buildifier_test(
-    name = "buildifier_test",
-    size = "small",
-    srcs = glob(
-        [
-            "**/*.bazel",
-            "**/*.bzl",
-        ],
-        allow_empty = True,
-    ),
-    lint_mode = "warn",
-    mode = "diff",
+# `bazel run format` formats all sources (see //tools/format).
+alias(
+    name = "format",
+    actual = "//tools/format",
 )

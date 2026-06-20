@@ -2,7 +2,7 @@
 # and hosts the workspace-wide Rust codestyle tests.
 
 load("@bazel_skylib//rules:build_test.bzl", "build_test")
-load("@rules_rust//rust:defs.bzl", "rust_clippy", "rustfmt_test")
+load("@rules_rust//rust:defs.bzl", "rust_clippy")
 
 RUST_TARGETS = [
     "//rust/lib/program_version",
@@ -11,12 +11,6 @@ RUST_TARGETS = [
     "//rust/bin/get_mult",
     "//rust/bin/echo_server",
 ]
-
-rustfmt_test(
-    name = "rustfmt_test",
-    size = "small",
-    targets = RUST_TARGETS,
-)
 
 rust_clippy(
     name = "clippy",
