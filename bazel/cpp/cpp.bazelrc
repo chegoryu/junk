@@ -16,6 +16,21 @@ common --strip=never
 # resolve, and avoids shared-library undefined-symbol link errors.
 common --dynamic_mode=off
 
+# ========== warnings ==========
+# Treat external (BCR) dependency headers as system headers so their warnings do
+# not trip -Werror inside our own translation units.
+common --features=external_include_paths
+
+# toolchains_llvm injects -stdlib=libc++, which clang reports as unused in every
+# compile-only action; the warning is pure noise.
+common --copt=-Wno-unused-command-line-argument
+
+# Warnings are errors for first-party C++ only (scoped by path so external deps
+# still build), with a few exceptions (mirrors the twix strict set). The second
+# line's -Wno-* exceptions come after to override the strict set.
+common --per_file_copt=^cpp/.*\.cpp$@-Wall,-Wextra,-Wpedantic,-Werror,-Wimplicit-fallthrough,-Wconversion,-Wsign-conversion,-Wunreachable-code,-Wold-style-cast
+common --per_file_copt=^cpp/.*\.cpp$@-Wno-missing-braces,-Wno-deprecated-declarations,-Wno-nullability-extension
+
 # ========== release ==========
 # -O3 optimization (frame pointers + debug symbols retained from the defaults).
 common:release --compilation_mode=opt
