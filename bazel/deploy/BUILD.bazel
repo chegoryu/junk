@@ -9,3 +9,17 @@ string_flag(
     make_variable = "VERSION",
     visibility = ["//visibility:public"],
 )
+
+string_flag(
+    name = "local_registry",
+    build_setting_default = "localhost:14523",
+    make_variable = "LOCAL_REGISTRY",
+    visibility = ["//visibility:public"],
+)
+
+string_flag(
+    name = "local_registry_container",
+    build_setting_default = "junk-local-registry",
+    make_variable = "LOCAL_REGISTRY_CONTAINER",
+    visibility = ["//visibility:public"],
+)

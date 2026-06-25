@@ -40,6 +40,14 @@ import %workspace%/rust/rust.bazelrc
 # Golang.
 import %workspace%/bazel/golang/go.bazelrc
 
+# ========== local dev ==========
+
+# Container registry used by //bazel/macros:dev.bzl local_dev_image dev targets.
+build --//bazel/deploy:local_registry=localhost:14523
+
+# Registry container name used by //bazel/macros:dev.bzl local_dev_image dev targets.
+build --//bazel/deploy:local_registry_container=junk-local-registry
+
 # ========== debug ==========
 
 # Stream stdout/stderr output from each test in real-time.

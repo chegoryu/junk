@@ -1,5 +1,6 @@
 load("@rules_img//img:image.bzl", "image_manifest")
 load("@rules_img//img:layer.bzl", "image_layer")
+load("//bazel/macros:dev.bzl", "local_dev_image")
 load("//bazel/macros:push.bzl", "push_with_write_manifest")
 
 image_layer(
@@ -29,4 +30,12 @@ push_with_write_manifest(
     repository = "chegoryu/junk-rust-echo-server",
     tag = "{{.tag}}",
     visibility = ["//visibility:public"],
+)
+
+local_dev_image(
+    name = "dev",
+    container_name = "rust-echo-server-dev",
+    image = ":image",
+    port = "12366:12366",
+    repository = "chegoryu/junk-rust-echo-server",
 )
