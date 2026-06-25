@@ -6,3 +6,8 @@
 # Bazel.
 /bazel-*
 
+# clangd compile commands.
+/compile_commands.json
+/.cache/
+/.clangd/
+

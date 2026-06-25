@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "compile_commands_lib",
+    srcs = ["refresh.go"],
+    importpath = "github.com/chegoryu/junk/bazel/compile_commands",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "compile_commands",
+    embed = [":compile_commands_lib"],
+    visibility = ["//visibility:public"],
+)
