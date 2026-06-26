@@ -22,7 +22,7 @@ func ping(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusOK)
 	w.Header().Set("Content-Type", "text/plain")
 
-	io.WriteString(w, "pong\n")
+	_, _ = io.WriteString(w, "pong\n")
 }
 
 func version(w http.ResponseWriter, r *http.Request) {

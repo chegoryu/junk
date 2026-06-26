@@ -1,0 +1,16 @@
+CompileFlags:
+  Add: [-std=c++2b]
+Index:
+  StandardLibrary: Yes
+Completion:
+  AllScopes: Yes
+InlayHints:
+  Designators: Yes
+  Enabled: Yes
+  ParameterNames: Yes
+  DeducedTypes: Yes
+Diagnostics:
+  ClangTidy:
+    Add: bugprone-exception-escape
+Hover:
+  ShowAKA: Yes

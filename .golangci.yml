@@ -1,0 +1,12 @@
+version: "2"
+linters:
+  enable:
+    - bodyclose
+    - errname
+    - misspell
+    - unconvert
+    - usestdlibvars
+    - whitespace
+  exclusions:
+    presets:
+      - std-error-handling

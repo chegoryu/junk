@@ -19,7 +19,7 @@ func checkHttpResponseHeaderValue(t *testing.T, rr *httptest.ResponseRecorder, h
 }
 
 func TestPing(t *testing.T) {
-	req, err := http.NewRequest("GET", "/ping", nil)
+	req, err := http.NewRequest(http.MethodGet, "/ping", nil)
 	require.NoError(t, err)
 
 	rr := httptest.NewRecorder()
@@ -33,7 +33,7 @@ func TestPing(t *testing.T) {
 }
 
 func TestVersion(t *testing.T) {
-	req, err := http.NewRequest("GET", "/ping", nil)
+	req, err := http.NewRequest(http.MethodGet, "/ping", nil)
 	require.NoError(t, err)
 
 	rr := httptest.NewRecorder()
@@ -47,11 +47,6 @@ func TestVersion(t *testing.T) {
 }
 
 func TestHeaders(t *testing.T) {
-	type Header struct {
-		Name  string
-		Value string
-	}
-
 	var tests = []struct {
 		Name         string
 		Host         string
@@ -164,7 +159,7 @@ func TestHeaders(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.Name, func(t *testing.T) {
-			req, err := http.NewRequest("GET", "/headers", nil)
+			req, err := http.NewRequest(http.MethodGet, "/headers", nil)
 			require.NoError(t, err)
 
 			req.Host = test.Host

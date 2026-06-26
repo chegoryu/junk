@@ -9,3 +9,4 @@ common:debug --@rules_rust//rust/settings:extra_rustc_flag=-Copt-level=0
 # wrapped as the //rust:clippy_test bazel test). Harmless for normal rustc builds.
 common --@rules_rust//:clippy_flag=-Dclippy::all
 common --@rules_rust//:clippy_flag=-Dwarnings
+common --@rules_rust//:clippy.toml=//:clippy.toml

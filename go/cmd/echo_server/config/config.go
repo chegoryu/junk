@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"os"
 )
@@ -30,7 +30,7 @@ func LoadConfig() Config {
 	}
 	defer configFile.Close()
 
-	configString, err := ioutil.ReadAll(configFile)
+	configString, err := io.ReadAll(configFile)
 	if err != nil {
 		log.Fatalf("Failed to read config file: %v", err)
 	}
