@@ -35,3 +35,26 @@ sh_test(
         "no-cache",
     ],
 )
+
+# Go linting codestyle test: hermetic golangci-lint over the real go source tree,
+# using the hermetic rules_go SDK. Runs locally (unsandboxed) against the real tree.
+sh_test(
+    name = "golangci_test",
+    size = "large",
+    srcs = ["golangci_test.bash"],
+    args = [
+        "$(rootpath @golangci_lint//:golangci_lint)",
+        "$(rootpath @go_sdk//:bin/go)",
+        "$(rootpath //:MODULE.bazel)",
+    ],
+    data = [
+        "//:MODULE.bazel",
+        "@go_sdk//:bin/go",
+        "@go_sdk//:files",
+        "@golangci_lint",
+    ],
+    tags = [
+        "local",
+        "no-cache",
+    ],
+)
