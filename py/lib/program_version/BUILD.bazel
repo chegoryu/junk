@@ -1,0 +1,15 @@
+load("@rules_python//python:defs.bzl", "py_library")
+load("//bazel/python/py_test:py_test.bzl", "py_test")
+
+py_library(
+    name = "program_version",
+    srcs = ["program_version.py"],
+    visibility = ["//visibility:public"],
+)
+
+py_test(
+    name = "program_version_test",
+    srcs = ["program_version_test.py"],
+    pytest_main = True,
+    deps = [":program_version"],
+)

@@ -1,0 +1,30 @@
+# build_info embeds the version via a generated module, so gazelle should not
+# manage python rules here.
+# gazelle:python_extension disabled
+load("@rules_python//python:defs.bzl", "py_library")
+load("//bazel/python/py_test:py_test.bzl", "py_test")
+
+genrule(
+    name = "git_describe",
+    outs = ["git_describe.py"],
+    # Embed the version (git describe) at build time. Set via --//bazel/deploy:version.
+    cmd = "echo 'GIT_DESCRIBE = \"$(VERSION)\"' > $@",
+    toolchains = ["//bazel/deploy:version"],
+)
+
+py_library(
+    name = "build_info",
+    srcs = [
+        "build_info.py",
+        "git_describe.py",
+    ],
+    visibility = ["//visibility:public"],
+    deps = ["//py/lib/program_version"],
+)
+
+py_test(
+    name = "build_info_test",
+    srcs = ["build_info_test.py"],
+    pytest_main = True,
+    deps = [":build_info"],
+)

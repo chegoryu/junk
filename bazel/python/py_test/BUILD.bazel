@@ -1,0 +1,12 @@
+# This package defines the py_test macro, so gazelle should not manage it.
+# gazelle:python_extension disabled
+load("@rules_python//python:defs.bzl", "py_binary")
+
+exports_files(["pytest_main.py"])
+
+py_binary(
+    name = "pytest_main",
+    srcs = ["pytest_main.py"],
+    visibility = ["//visibility:public"],
+    deps = ["@pypi//pytest"],
+)

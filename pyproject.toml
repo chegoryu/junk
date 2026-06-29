@@ -3,8 +3,12 @@ name = "junk"
 version = "0.0.0"
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi",
+    "httpx",
     "pyright",
+    "pytest",
     "typer",
+    "uvicorn",
 ]
 
 [tool.pyright]
@@ -12,3 +16,7 @@ pythonVersion = "3.12"
 typeCheckingMode = "standard"
 include = ["py"]
 extraPaths = ["."]
+
+[tool.pytest.ini_options]
+consider_namespace_packages = true
+addopts = "--import-mode=importlib"

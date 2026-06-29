@@ -11,8 +11,11 @@ py_binary(
     main = "pyright_check.py",
     visibility = ["//visibility:public"],
     deps = [
+        "@pypi//fastapi",
+        "@pypi//httpx",
         "@pypi//pyright",
         "@pypi//typer",
+        "@pypi//uvicorn",
     ],
 )
 

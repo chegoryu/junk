@@ -1,4 +1,5 @@
-load("@rules_python//python:defs.bzl", "py_binary", "py_library", "py_test")
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+load("//bazel/python/py_test:py_test.bzl", "py_test")
 
 py_library(
     name = "get_mult",
@@ -19,5 +20,6 @@ py_binary(
 py_test(
     name = "get_mult_test",
     srcs = ["get_mult_test.py"],
+    pytest_main = True,
     deps = [":get_mult"],
 )

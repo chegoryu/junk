@@ -7,15 +7,34 @@
 manifest:
   modules_mapping:
     annotated_doc: annotated_doc
+    annotated_types: annotated_types
+    anyio: anyio
+    certifi: certifi
+    click: click
+    fastapi: fastapi
+    h11: h11
+    httpcore: httpcore
+    httpx: httpx
+    idna: idna
+    iniconfig: iniconfig
     markdown_it: markdown_it_py
     mdurl: mdurl
     nodeenv: nodeenv
+    packaging: packaging
+    pluggy: pluggy
+    py: pytest
+    pydantic: pydantic
+    pydantic_core: pydantic_core
     pygments: pygments
     pyright: pyright
+    pytest: pytest
     rich: rich
     shellingham: shellingham
+    starlette: starlette
     typer: typer
     typing_extensions: typing_extensions
+    typing_inspection: typing_inspection
+    uvicorn: uvicorn
   pip_repository:
     name: pypi
-integrity: b17132603640e3e6bc9640b2eb99bd0983431bc7b6f43d226453e164479c25d2
+integrity: 77b023719856849f685b8baf6b35afc103fd27df688e1272eb804e90c00b4099

@@ -18,6 +18,7 @@ exports_files([
 # gazelle:python_extension enabled
 # gazelle:python_generation_mode file
 # gazelle:python_default_visibility //visibility:public
+# gazelle:map_kind py_test py_test //bazel/python/py_test:py_test.bzl
 
 gazelle_binary(
     name = "_gazelle_bin",

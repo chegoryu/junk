@@ -1,0 +1,51 @@
+load("@rules_python//python:defs.bzl", "py_binary", "py_library")
+load("//bazel/python/py_test:py_test.bzl", "py_test")
+
+exports_files(["config.json"])
+
+py_library(
+    name = "config",
+    srcs = ["config.py"],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "handlers",
+    srcs = ["handlers.py"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//py/lib/build_info",
+        "@pypi//fastapi",
+    ],
+)
+
+py_binary(
+    name = "main",
+    srcs = ["main.py"],
+    visibility = ["//visibility:public"],
+    deps = [
+        ":config",
+        ":handlers",
+        "@pypi//typer",
+        "@pypi//uvicorn",
+    ],
+)
+
+py_test(
+    name = "config_test",
+    srcs = ["config_test.py"],
+    pytest_main = True,
+    deps = [":config"],
+)
+
+py_test(
+    name = "handlers_test",
+    srcs = ["handlers_test.py"],
+    pytest_main = True,
+    deps = [
+        ":handlers",
+        "//py/lib/build_info",
+        "@pypi//fastapi",
+        "@pypi//httpx",
+    ],
+)
