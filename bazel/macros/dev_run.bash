@@ -49,5 +49,5 @@ fi
 "${PUSH_BIN}"
 
 docker rm -f "${CONTAINER_NAME}" >/dev/null 2>&1 || true
-docker run -d --name "${CONTAINER_NAME}" -p "${PORT}" "${IMAGE_REF}" >/dev/null
+docker run -d --pull always --name "${CONTAINER_NAME}" -p "${PORT}" "${IMAGE_REF}" >/dev/null
 echo "Running ${CONTAINER_NAME} from ${IMAGE_REF} on ${PORT}."

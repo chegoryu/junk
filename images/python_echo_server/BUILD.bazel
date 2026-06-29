@@ -1,0 +1,42 @@
+load("@rules_img//img:image.bzl", "image_manifest")
+load("@rules_img//img:layer.bzl", "image_layer")
+load("//bazel/macros:dev.bzl", "local_dev_image")
+load("//bazel/macros:push.bzl", "push_with_write_manifest")
+
+image_layer(
+    name = "layer",
+    srcs = {
+        "/config.json": "//py/bin/echo_server:config.json",
+        "/echo_server": "//py/bin/echo_server:main",
+    },
+)
+
+image_manifest(
+    name = "image",
+    base = "@distroless_python3",
+    entrypoint = [
+        "python3",
+        "/echo_server",
+        "--config",
+        "/config.json",
+    ],
+    layers = [":layer"],
+)
+
+push_with_write_manifest(
+    name = "push",
+    build_settings = {"tag": "//bazel/deploy:version"},
+    image = ":image",
+    registry = "ghcr.io",
+    repository = "chegoryu/junk-python-echo-server",
+    tag = "{{.tag}}",
+    visibility = ["//visibility:public"],
+)
+
+local_dev_image(
+    name = "dev",
+    container_name = "python-echo-server-dev",
+    image = ":image",
+    port = "12368:12368",
+    repository = "chegoryu/junk-python-echo-server",
+)

@@ -19,6 +19,7 @@ jobs:
         include:
           - target: "//images/cpp_echo_server:push"
           - target: "//images/go_echo_server:push"
+          - target: "//images/python_echo_server:push"
           - target: "//images/rust_echo_server:push"
 
     steps:

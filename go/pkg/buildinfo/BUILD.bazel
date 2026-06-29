@@ -4,7 +4,6 @@ go_library(
     name = "buildinfo",
     srcs = ["buildinfo.go"],
     importpath = "github.com/chegoryu/junk/go/pkg/buildinfo",
-    # Embed the version (git describe) at link time. Set via --//bazel/deploy:version.
     toolchains = ["//bazel/deploy:version"],
     visibility = ["//visibility:public"],
     x_defs = {

@@ -5,7 +5,6 @@ cc_library(
     name = "build_info",
     srcs = ["build_info.cpp"],
     hdrs = ["build_info.h"],
-    # Embed the version (git describe) at compile time. Set via --//bazel/deploy:version.
     local_defines = ['GIT_DESCRIBE=\\"$(VERSION)\\"'],
     toolchains = ["//bazel/deploy:version"],
     visibility = ["//visibility:public"],

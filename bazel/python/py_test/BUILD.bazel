@@ -1,4 +1,3 @@
-# This package defines the py_test macro, so gazelle should not manage it.
 # gazelle:python_extension disabled
 load("@rules_python//python:defs.bzl", "py_binary")
 

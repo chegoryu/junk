@@ -25,6 +25,16 @@ pull(
     unsafe_allow_tag_without_digest = True,
 )
 
+# Base with a system python3 to run the rules_python bootstrap stage1 (the bundled
+# hermetic interpreter runs the app itself).
+pull(
+    name = "distroless_python3",
+    registry = "gcr.io",
+    repository = "distroless/python3-debian12",
+    tag = "latest",
+    unsafe_allow_tag_without_digest = True,
+)
+
 # Hermetic golangci-lint release binary (linux-amd64), run by //tools:golangci_test.
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
