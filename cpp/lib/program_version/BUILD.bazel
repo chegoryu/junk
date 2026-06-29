@@ -1,0 +1,18 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_library(
+    name = "program_version",
+    srcs = ["program_version.cpp"],
+    hdrs = ["program_version.h"],
+    visibility = ["//visibility:public"],
+)
+
+cc_test(
+    name = "program_version_test",
+    srcs = ["program_version_test.cpp"],
+    deps = [
+        ":program_version",
+        "@googletest//:gtest_main",
+    ],
+)

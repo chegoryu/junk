@@ -1,0 +1,22 @@
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("@rules_cc//cc:cc_test.bzl", "cc_test")
+
+cc_library(
+    name = "build_info",
+    srcs = ["build_info.cpp"],
+    hdrs = ["build_info.h"],
+    # Embed the version (git describe) at compile time. Set via --//bazel/deploy:version.
+    local_defines = ['GIT_DESCRIBE=\\"$(VERSION)\\"'],
+    toolchains = ["//bazel/deploy:version"],
+    visibility = ["//visibility:public"],
+    deps = ["//cpp/lib/program_version"],
+)
+
+cc_test(
+    name = "build_info_test",
+    srcs = ["build_info_test.cpp"],
+    deps = [
+        ":build_info",
+        "@googletest//:gtest_main",
+    ],
+)
