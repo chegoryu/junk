@@ -28,7 +28,7 @@ push_with_write_manifest(
     build_settings = {"tag": "//bazel/deploy:version"},
     image = ":image",
     registry = "ghcr.io",
-    repository = "chegoryu/junk-python-echo-server",
+    repository = "chegoryu/junk/python-echo-server",
     tag = "{{.tag}}",
     visibility = ["//visibility:public"],
 )
@@ -38,5 +38,5 @@ local_dev_image(
     container_name = "python-echo-server-dev",
     image = ":image",
     port = "12368:12368",
-    repository = "chegoryu/junk-python-echo-server",
+    repository = "chegoryu/junk/python-echo-server",
 )

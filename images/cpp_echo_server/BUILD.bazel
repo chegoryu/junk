@@ -27,7 +27,7 @@ push_with_write_manifest(
     build_settings = {"tag": "//bazel/deploy:version"},
     image = ":image",
     registry = "ghcr.io",
-    repository = "chegoryu/junk-cpp-echo-server",
+    repository = "chegoryu/junk/cpp-echo-server",
     tag = "{{.tag}}",
     visibility = ["//visibility:public"],
 )
@@ -37,5 +37,5 @@ local_dev_image(
     container_name = "cpp-echo-server-dev",
     image = ":image",
     port = "12367:12367",
-    repository = "chegoryu/junk-cpp-echo-server",
+    repository = "chegoryu/junk/cpp-echo-server",
 )
