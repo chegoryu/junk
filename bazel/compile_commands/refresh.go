@@ -282,6 +282,7 @@ func mergeFragments(paths []string, execRoot string) ([]compileCommandEntry, err
 			if e.Directory == "__BAZEL_EXECROOT__" {
 				e.Directory = execRoot
 			}
+			rewriteExternalIncludePaths(e.Arguments)
 			prev, exists := byFile[e.File]
 			if exists && (isPrimaryConfig(prev.BazelConfig) || !isPrimaryConfig(e.BazelConfig)) {
 				continue
@@ -300,6 +301,14 @@ func mergeFragments(paths []string, execRoot string) ([]compileCommandEntry, err
 
 func isPrimaryConfig(config string) bool {
 	return !strings.Contains(config, "-ST-")
+}
+
+func rewriteExternalIncludePaths(args []string) {
+	for i, arg := range args {
+		if strings.HasPrefix(arg, "external/") {
+			args[i] = "../../" + args[i]
+		}
+	}
 }
 
 func writeJSON(path string, entries []compileCommandEntry) error {
