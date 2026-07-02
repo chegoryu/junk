@@ -16,13 +16,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # ubuntu-latest (24.04) does not ship the libtinfo5 package anymore, so
-      # install the jammy .deb directly.
-      - name: Install libtinfo5 (for hermetic clang 16)
-        shell: bash
-        run: |
-          curl -fsSLO http://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2ubuntu0.1_amd64.deb
-          sudo dpkg -i libtinfo5_6.3-2ubuntu0.1_amd64.deb
 
       - name: Set up Bazel
         uses: bazel-contrib/setup-bazel@0.9.1

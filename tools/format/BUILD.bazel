@@ -3,8 +3,8 @@ load("@aspect_rules_lint//format:defs.bzl", "format_multirun", "format_test")
 # `bazel run //tools/format` formats in place; `bazel test //tools/format:format_test` checks.
 format_multirun(
     name = "format",
-    c = "@llvm_toolchain//:clang-format",
-    cc = "@llvm_toolchain//:clang-format",
+    c = "@llvm//tools:clang-format",
+    cc = "@llvm//tools:clang-format",
     go = "@go_sdk//:bin/gofmt",
     python = "@aspect_rules_lint//format:ruff",
     rust = "@rules_rust//tools/upstream_wrapper:rustfmt",
@@ -15,8 +15,8 @@ format_multirun(
 format_test(
     name = "format_test",
     size = "large",
-    c = "@llvm_toolchain//:clang-format",
-    cc = "@llvm_toolchain//:clang-format",
+    c = "@llvm//tools:clang-format",
+    cc = "@llvm//tools:clang-format",
     go = "@go_sdk//:bin/gofmt",
     no_sandbox = True,
     python = "@aspect_rules_lint//format:ruff",

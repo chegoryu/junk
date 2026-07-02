@@ -3,3 +3,4 @@ common --repo_env=GO_REPOSITORY_USE_HOST_MODCACHE=1
 
 # No cgo and static compilation.
 common --@rules_go//go/config:pure=true
+

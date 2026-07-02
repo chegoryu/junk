@@ -3,15 +3,15 @@ bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
 bazel_dep(name = "abseil-cpp", version = "20260526.0")
 bazel_dep(name = "poco", version = "1.14.2-20250528.bcr.1")
 bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.1")
-bazel_dep(name = "toolchains_llvm", version = "1.8.0")
 
-# Hermetic clang/LLVM toolchain downloaded by bazel (not the host compiler).
-# 16.0.0 is the newest LLVM prebuilt that runs on glibc 2.31 (Ubuntu 20.04);
-# 17+ prebuilts require glibc >= 2.35.
-llvm = use_extension("@toolchains_llvm//toolchain/extensions:llvm.bzl", "llvm")
-llvm.toolchain(
-    llvm_version = "16.0.0",
+# Hermetic zero-sysroot clang/LLVM toolchain (static prebuilts, bazeled runtimes).
+bazel_dep(name = "llvm", version = "0.8.11")
+
+# TODO: drop the override once the external_include_paths fix (PR #665) is released.
+git_override(
+    module_name = "llvm",
+    commit = "bdbeec84e8645fc51f1c7cd9ae564e3be82df775",
+    remote = "https://github.com/hermeticbuild/hermetic-llvm.git",
 )
-use_repo(llvm, "llvm_toolchain")
 
-register_toolchains("@llvm_toolchain//:all")
+register_toolchains("@llvm//toolchain:all")

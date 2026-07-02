@@ -1,5 +1,5 @@
 CompileFlags:
-  Add: [-std=c++2b]
+  Add: [-std=c++23]
 Index:
   StandardLibrary: Yes
 Completion:

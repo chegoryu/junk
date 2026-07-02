@@ -1,11 +1,10 @@
 # Never autodetect/fall back to a host C++ compiler; only the registered
-# hermetic toolchains_llvm clang is used.
+# hermetic LLVM toolchain clang is used.
 common --repo_env=BAZEL_DO_NOT_DETECT_CPP_TOOLCHAIN=1
 
-# C++ standard. clang 16 spells C++23 as c++2b (the c++23 alias arrived in clang 17,
-# whose prebuilts require a newer glibc than this host).
-common --cxxopt=-std=c++2b
-common --host_cxxopt=-std=c++2b
+# C++ standard.
+common --cxxopt=-std=c++23
+common --host_cxxopt=-std=c++23
 
 # Frame pointers and debug info in every build (good stack traces / debugging).
 common --copt=-fno-omit-frame-pointer
@@ -16,10 +15,16 @@ common --strip=never
 # resolve, and avoids shared-library undefined-symbol link errors.
 common --dynamic_mode=off
 
+# clang 22 defaults to PIE on linux-gnu, but Go's default linkmode emits non-PIC
+# objects that a PIE link rejects; make non-PIE the default for all links.
+common --linkopt=-no-pie
+common --host_linkopt=-no-pie
+
 # ========== warnings ==========
 # Treat external (BCR) dependency headers as system headers so their warnings do
 # not trip -Werror inside our own translation units.
 common --features=external_include_paths
+
 
 # toolchains_llvm injects -stdlib=libc++, which clang reports as unused in every
 # compile-only action; the warning is pure noise.
@@ -29,7 +34,7 @@ common --copt=-Wno-unused-command-line-argument
 # still build), with a few exceptions (mirrors the twix strict set). The second
 # line's -Wno-* exceptions come after to override the strict set.
 common --per_file_copt=^cpp/.*\.cpp$@-Wall,-Wextra,-Wpedantic,-Werror,-Wimplicit-fallthrough,-Wconversion,-Wsign-conversion,-Wunreachable-code,-Wold-style-cast
-common --per_file_copt=^cpp/.*\.cpp$@-Wno-missing-braces,-Wno-deprecated-declarations,-Wno-nullability-extension
+common --per_file_copt=^cpp/.*\.cpp$@-Wno-missing-braces,-Wno-deprecated-declarations,-Wno-nullability-extension,-Wno-c2y-extensions
 
 # ========== release ==========
 # -O3 optimization (frame pointers + debug symbols retained from the defaults).
@@ -43,14 +48,10 @@ common:debug --copt=-O0
 common:debug --copt=-g3
 
 # ========== asan-ubsan (address + undefined behavior sanitizers) ==========
-# vptr/function need the C++ ubsan runtime, which clang only links from C++ link
-# inputs; drop them so the standalone runtime suffices.
-common:asan-ubsan --copt=-fsanitize=address
-common:asan-ubsan --copt=-fsanitize=undefined
-common:asan-ubsan --copt=-fno-sanitize=vptr,function
+# The toolchain adds the -fsanitize flags and links its own compiler-rt runtimes.
+common:asan-ubsan --@llvm//config:asan=True
+common:asan-ubsan --@llvm//config:ubsan=True
 common:asan-ubsan --copt=-fno-sanitize-recover=all
 common:asan-ubsan --copt=-O1
-common:asan-ubsan --linkopt=-fsanitize=address
-common:asan-ubsan --linkopt=-fsanitize=undefined
 common:asan-ubsan --test_env=ASAN_OPTIONS=halt_on_error=1
 common:asan-ubsan --test_env=UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
