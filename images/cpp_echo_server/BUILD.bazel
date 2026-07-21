@@ -28,7 +28,10 @@ push_with_write_manifest(
     image = ":image",
     registry = "ghcr.io",
     repository = "chegoryu/junk/cpp-echo-server",
-    tag = "{{.tag}}",
+    tag_list = [
+        "{{.tag}}",
+        "latest",
+    ],
     visibility = ["//visibility:public"],
 )
 
