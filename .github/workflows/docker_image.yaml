@@ -50,4 +50,4 @@ jobs:
       # BAZEL_OUTPUT_PATH is set) writes the rules_img deploy manifest there.
       - name: Build and push image
         shell: bash
-        run: bazel run ${{ matrix.target }} --//bazel/deploy:version=${{ steps.version.outputs.version }}
+        run: bazel run ${{ matrix.target }} --//bazel/deploy:version=${{ steps.version.outputs.version }} --//bazel/deploy:push_latest=true

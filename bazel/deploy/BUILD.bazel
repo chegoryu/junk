@@ -1,4 +1,4 @@
-load("@bazel_skylib//rules:common_settings.bzl", "string_flag")
+load("@bazel_skylib//rules:common_settings.bzl", "bool_flag", "string_flag")
 
 # Global version flag for all deployments.
 # Set via: --//bazel/deploy:version=<version>
@@ -7,6 +7,21 @@ string_flag(
     name = "version",
     build_setting_default = "unknown",
     make_variable = "VERSION",
+    visibility = ["//visibility:public"],
+)
+
+# When true, image pushes also tag the image as "latest".
+# Set via: --//bazel/deploy:push_latest=true
+bool_flag(
+    name = "push_latest",
+    build_setting_default = False,
+    visibility = ["//visibility:public"],
+)
+
+# config_setting for select()-ing on push_latest in BUILD files.
+config_setting(
+    name = "push_latest_enabled",
+    flag_values = {":push_latest": "True"},
     visibility = ["//visibility:public"],
 )
 

@@ -28,10 +28,10 @@ push_with_write_manifest(
     image = ":image",
     registry = "ghcr.io",
     repository = "chegoryu/junk/rust-echo-server",
-    tag_list = [
-        "{{.tag}}",
-        "latest",
-    ],
+    tag_list = ["{{.tag}}"] + select({
+        "//bazel/deploy:push_latest_enabled": ["latest"],
+        "//conditions:default": [],
+    }),
     visibility = ["//visibility:public"],
 )
 
