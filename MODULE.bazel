@@ -2,17 +2,17 @@ module(
     name = "junk",
 )
 
-bazel_dep(name = "platforms", version = "1.0.0")
-bazel_dep(name = "bazel_skylib", version = "1.9.0")
+bazel_dep(name = "platforms", version = "1.1.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
 
-bazel_dep(name = "buildifier_prebuilt", version = "8.5.1.2", dev_dependency = True)
+bazel_dep(name = "buildifier_prebuilt", version = "10.2.0", dev_dependency = True)
 
-bazel_dep(name = "aspect_rules_lint", version = "2.7.1")
+bazel_dep(name = "aspect_rules_lint", version = "2.9.1")
 
 # Container images.
-bazel_dep(name = "rules_img", version = "0.3.11")
-bazel_dep(name = "rules_multirun", version = "0.13.0")
-bazel_dep(name = "rules_shell", version = "0.6.1")
+bazel_dep(name = "rules_img", version = "0.3.28")
+bazel_dep(name = "rules_multirun", version = "0.14.0")
+bazel_dep(name = "rules_shell", version = "0.10.0")
 
 pull = use_repo_rule("@rules_img//img:pull.bzl", "pull")
 
@@ -50,9 +50,9 @@ native_binary(
     visibility = ["//visibility:public"],
 )
 """,
-    sha256 = "87bb8cddbcc825d5778b64e8a91b46c0526b247f4e2f2904dea74ec7450475d1",
-    strip_prefix = "golangci-lint-2.11.3-linux-amd64",
-    urls = ["https://github.com/golangci/golangci-lint/releases/download/v2.11.3/golangci-lint-2.11.3-linux-amd64.tar.gz"],
+    sha256 = "9b7fe6a6bf6334b98decf8d86b11415ea7889afdabdd1959fdce23af2a9ebcea",
+    strip_prefix = "golangci-lint-2.15.0-linux-amd64",
+    urls = ["https://github.com/golangci/golangci-lint/releases/download/v2.15.0/golangci-lint-2.15.0-linux-amd64.tar.gz"],
 )
 
 # Language-specific setups.

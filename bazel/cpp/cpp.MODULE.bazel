@@ -1,17 +1,10 @@
-bazel_dep(name = "rules_cc", version = "0.2.19")
-bazel_dep(name = "googletest", version = "1.17.0.bcr.2")
-bazel_dep(name = "abseil-cpp", version = "20260526.0")
-bazel_dep(name = "poco", version = "1.14.2-20250528.bcr.1")
-bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.1")
+bazel_dep(name = "rules_cc", version = "0.2.29")
+bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
+bazel_dep(name = "abseil-cpp", version = "20260817.0")
+bazel_dep(name = "poco", version = "1.14.2-20250528.bcr.2")
+bazel_dep(name = "nlohmann_json", version = "3.12.0.bcr.2")
 
 # Hermetic zero-sysroot clang/LLVM toolchain (static prebuilts, bazeled runtimes).
-bazel_dep(name = "llvm", version = "0.8.11")
-
-# TODO: drop the override once the external_include_paths fix (PR #665) is released.
-git_override(
-    module_name = "llvm",
-    commit = "bdbeec84e8645fc51f1c7cd9ae564e3be82df775",
-    remote = "https://github.com/hermeticbuild/hermetic-llvm.git",
-)
+bazel_dep(name = "llvm", version = "0.8.27")
 
 register_toolchains("@llvm//toolchain:all")

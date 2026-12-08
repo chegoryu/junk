@@ -53,9 +53,9 @@ modules_mapping(
 
 gazelle_python_manifest(
     name = "gazelle_python_manifest",
+    lockfiles = ["//bazel/python:requirements_lock.txt"],
     modules_mapping = ":modules_map",
     pip_repository_name = "pypi",
-    requirements = ["//bazel/python:requirements_lock.txt"],
 )
 
 # `bazel run format` formats all sources (see //tools/format).

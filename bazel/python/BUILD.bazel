@@ -8,6 +8,8 @@ lock(
     name = "requirements",
     srcs = ["//:pyproject.toml"],
     out = "requirements_lock.txt",
+    # Run uv from the workspace root: the default (this package) rejects srcs outside it.
+    directory = "",
     python_version = "3.12",
 )
 

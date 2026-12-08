@@ -1,9 +1,13 @@
-bazel_dep(name = "rules_rust", version = "0.69.0")
+# Newer rules_rust breaks `bazel mod` commands through protobuf's crate_universe usage: 0.71.0
+# lacks the extension.bzl it loads, and >= 0.71.1 rejects it for having no lockfile
+# (https://github.com/protocolbuffers/protobuf/issues/29866).
+bazel_dep(name = "rules_rust", version = "0.70.0")
 
 rust = use_extension("@rules_rust//rust:extensions.bzl", "rust")
 rust.toolchain(
     edition = "2024",
-    versions = ["1.93.1"],
+    # Keep to versions listed in rules_rust's known_shas.bzl, otherwise downloads go unverified.
+    versions = ["1.95.0"],
 )
 
 crate = use_extension("@rules_rust//crate_universe:extensions.bzl", "crate")
